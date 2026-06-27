@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sleep Analyzer - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page-wrapper">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <h1 class="logo">Sleep Analyzer</h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/home" class="active">Home</a></li>
+      <li><a href="/profile">Profile</a></li>
+      <li><a href="/history">History</a></li>
+    </ul>
+    <a class="logout-button" href="/logout">Logout</a>
+  </nav>
+
+  <main class="dashboard-page">
+    <div class="dashboard-header">
+      <h2>Sleep Analysis Dashboard</h2>
+      <p>View the latest prediction and practical recommendations in one centralized workspace.</p>
+    </div>
+
+    <div class="dashboard-cards">
+      <div class="dashboard-card">
+        <h4>Prediction Result</h4>
+        <p class="meta-item">{{ prediction }}</p>
+      </div>
+      <div class="dashboard-card">
+        <h4>Recommendations</h4>
+        <ul>
+          {% for r in recommendations %}
+            <li>{{ r }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="dashboard-section">
+      <a href="/start" class="cta-btn">Try Again</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

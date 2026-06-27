@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sleep Analyzer - Analyze</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page-wrapper">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <h1 class="logo">Sleep Analyzer</h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/home" class="active">Home</a></li>
+      <li><a href="/profile">Profile</a></li>
+      <li><a href="/history">History</a></li>
+    </ul>
+    <a class="logout-button" href="/logout">Logout</a>
+  </nav>
+
+  <main class="form-section">
+    <div class="sleep-form">
+      <h2>Sleep Quality Analysis</h2>
+      {% if prediction_text %}
+      <div class="notification">
+        {{ prediction_text }}
+      </div>
+      {% endif %}
+
+      <form action="{{ url_for('predict') }}" method="post" autocomplete="off">
+        <label class="input-label">Gender</label>
+        <select name="Gender" required>
+          <option value="">Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label class="input-label">Age</label>
+        <input type="number" name="Age" min="1" placeholder="Enter your age" required>
+
+        <label class="input-label">Occupation</label>
+        <select name="Occupation" required>
+          <option value="">Select</option>
+          <option value="Doctor">Doctor</option>
+          <option value="Engineer">Engineer</option>
+          <option value="Nurse">Nurse</option>
+          <option value="Teacher">Teacher</option>
+          <option value="Lawyer">Lawyer</option>
+          <option value="Accountant">Accountant</option>
+          <option value="Sales Representative">Sales Representative</option>
+          <option value="Software Engineer">Software Engineer</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label class="input-label">Sleep Duration (hrs)</label>
+        <input type="number" name="SleepDuration" step="0.1" min="0" placeholder="e.g. 7.5" required>
+
+        <label class="input-label">Quality of Sleep (1-10)</label>
+        <input type="number" name="QualityofSleep" min="1" max="10" step="1" placeholder="1 = Poor, 10 = Excellent">
+
+        <label class="input-label">Physical Activity Level (1-10)</label>
+        <input type="number" name="PhysicalActivity" min="0" max="10" step="0.1" placeholder="1-10" required>
+
+        <label class="input-label">Stress Level (1-10)</label>
+        <input type="number" name="StressLevel" min="0" max="10" step="0.1" placeholder="1-10" required>
+
+        <label class="input-label">BMI Category</label>
+        <select name="BMICategory" required>
+          <option value="">Select</option>
+          <option value="Underweight">Underweight</option>
+          <option value="Normal">Normal</option>
+          <option value="Overweight">Overweight</option>
+          <option value="Obese">Obese</option>
+        </select>
+
+        <label class="input-label">Blood Pressure</label>
+        <select name="BloodPressure" required>
+          <option value="">Select</option>
+          <option value="120/80">120/80</option>
+          <option value="130/90">130/90</option>
+          <option value="140/100">140/100</option>
+          <option value="High">High</option>
+          <option value="Low">Low</option>
+        </select>
+
+        <label class="input-label">Heart Rate (bpm)</label>
+        <input type="number" name="HeartRate" min="0" placeholder="e.g. 72" required>
+
+        <label class="input-label">Daily Steps</label>
+        <input type="number" name="DailySteps" min="0" placeholder="e.g. 6000" required>
+
+        <button type="submit" class="submit-btn">Predict</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Sleep Analyzer | Built for clarity and confidence.
+  </footer>
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

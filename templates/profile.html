@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sleep Analyzer - Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page-wrapper">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <h1 class="logo">Sleep Analyzer</h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/home">Home</a></li>
+      <li><a href="/profile" class="active">Profile</a></li>
+      <li><a href="/history">History</a></li>
+    </ul>
+    <a class="logout-button" href="/logout">Logout</a>
+  </nav>
+
+  <main class="dashboard-page">
+    <div class="dashboard-header">
+      <h2>Profile Dashboard</h2>
+      <p>Quick access to your sleep metrics, history, and actions in one polished workspace.</p>
+    </div>
+
+    <div class="dashboard-grid">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-item active"><span>👤</span> User Info</div>
+        <div class="sidebar-item"><span>📊</span> Stats</div>
+        <div class="sidebar-item"><span>➕</span> Add Data</div>
+        <div class="sidebar-item"><span>📜</span> History</div>
+        <div class="sidebar-item"><span>📈</span> Chart</div>
+        <div class="sidebar-item"><span>⚡</span> Actions</div>
+      </aside>
+
+      <section class="dashboard-main">
+        <div class="dashboard-cards">
+          <div class="dashboard-card">
+            <h4>User Info</h4>
+            <p class="meta-item"><strong>Username:</strong> <span>{{ user.username }}</span></p>
+            <p class="meta-item"><strong>Member since:</strong> <span>{{ user.created_at.strftime('%B %Y') if user.created_at else 'N/A' }}</span></p>
+          </div>
+          <div class="dashboard-card">
+            <h4>Stats</h4>
+            <p class="meta-item"><strong>Avg sleep (last {{ data|length }} entries):</strong> <span>{{ avg_sleep }} hrs</span></p>
+            <p class="meta-item"><strong>Avg stress:</strong> <span>{{ avg_stress }}</span></p>
+          </div>
+        </div>
+
+        <div class="dashboard-section">
+          <div class="sleep-form">
+            <h3>Add Sleep Data</h3>
+            <form method="POST" action="/add_data">
+              <input name="sleep" placeholder="Sleep Hours" required>
+              <input name="stress" placeholder="Stress Level" required>
+              <input name="steps" placeholder="Daily Steps" required>
+              <button class="submit-btn">Add Data</button>
+            </form>
+          </div>
+
+          <div class="sleep-form">
+            <h3>Recent Entries</h3>
+            <ul>
+              {% for d in data %}
+              <li>{{ d.sleep_duration }} hrs | Stress {{ d.stress }} | Steps {{ d.steps }} | {{ d.result }}</li>
+              {% else %}
+              <li>No entries yet. Try the <a href="/start">prediction form</a> or add data above.</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

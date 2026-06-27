@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="page-wrapper auth-page">
+    <div class="auth-panel">
+        <h2>Welcome back</h2>
+        <p>Login to continue tracking your sleep and wellness history.</p>
+
+        {% if error %}
+        <div class="form-error">{{ error }}</div>
+        {% endif %}
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for m in messages %}
+            <div class="form-error">{{ m }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/login">
+            <input name="username" placeholder="Username" required>
+            <input name="password" type="password" placeholder="Password" required>
+            <button class="submit-btn">Login</button>
+        </form>
+
+        <p>Don’t have an account? <a href="/signup">Create one</a></p>
+    </div>
+</div>
+</body>
+</html>

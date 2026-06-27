@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sleep Analyzer - Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page-wrapper">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <h1 class="logo">Sleep Analyzer</h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/home" class="active">Home</a></li>
+      <li><a href="/profile">Profile</a></li>
+      <li><a href="/history">History</a></li>
+    </ul>
+    <a class="logout-button" href="/logout">Logout</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h2>Sleep Intelligence for Daily Performance</h2>
+      <p class="section-description">Track your sleep patterns, understand your daily wellness metrics, and get clearer recommendations in one polished dashboard.</p>
+      <div class="hero-actions">
+        <button class="cta-btn" onclick="window.location.href='{{ url_for('start') }}'">Get Started</button>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="sleep-form">
+        <h3>Why sleep is essential</h3>
+        <div class="quotes-list">
+          <p>Good sleep improves focus, energy, and recovery for the day ahead.</p>
+          <p>Consistent routines help your body rest better and strengthen your health.</p>
+          <p>Tracking sleep builds better habits and clearer wellness choices.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Sleep Analyzer | Built for clarity and confidence.
+  </footer>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

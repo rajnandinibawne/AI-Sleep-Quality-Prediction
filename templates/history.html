@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sleep Analyzer - History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page-wrapper">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <h1 class="logo">Sleep Analyzer</h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/home">Home</a></li>
+      <li><a href="/profile">Profile</a></li>
+      <li><a href="/history" class="active">History</a></li>
+    </ul>
+    <a class="logout-button" href="/logout">Logout</a>
+  </nav>
+
+  <main class="history-section">
+    <div class="history-header">
+      <h2>History</h2>
+      <p>Track your sleep records with daily metrics and prediction results in a clean dashboard view.</p>
+    </div>
+
+    <div class="history-grid">
+      {% if data %}
+        {% for d in data %}
+        <div class="history-card">
+          <div class="history-row">
+            <span class="history-icon">📅</span>
+            <span class="history-label">Date</span>
+            <span class="history-value">{{ d.date or 'N/A' }}</span>
+          </div>
+          <div class="history-row">
+            <span class="history-icon">🛌</span>
+            <span class="history-label">Sleep Hours</span>
+            <span class="history-value">{{ d.sleep_duration or d.sleep or 'N/A' }}</span>
+          </div>
+          <div class="history-row">
+            <span class="history-icon">😰</span>
+            <span class="history-label">Stress Level</span>
+            <span class="history-value">{{ d.stress or 'N/A' }}</span>
+          </div>
+          <div class="history-row">
+            <span class="history-icon">🚶</span>
+            <span class="history-label">Steps</span>
+            <span class="history-value">{{ d.steps or 'N/A' }}</span>
+          </div>
+          <div class="history-row">
+            <span class="history-icon">📱</span>
+            <span class="history-label">Screen Time</span>
+            <span class="history-value">{{ d.screen_time or 'N/A' }}{% if d.screen_time %} hrs{% endif %}</span>
+          </div>
+          <div class="history-row">
+            <span class="history-icon">💬</span>
+            <span class="history-label">Social Media</span>
+            <span class="history-value">{{ d.social_media or 'N/A' }}{% if d.social_media %} hrs{% endif %}</span>
+          </div>
+          <div class="history-row history-result">
+            <span class="history-icon">📊</span>
+            <span class="history-label">Prediction Result</span>
+            <span class="history-value">{{ d.result or d.prediction or 'Pending' }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="history-empty">
+          <p>No history records found yet.</p>
+          <p>Try submitting the sleep form first, then check back.</p>
+        </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="page-wrapper auth-page">
+    <div class="auth-panel">
+        <h2>Create your account</h2>
+        <p>Sign up to save your sleep records and get personalized insight.</p>
+
+        <form method="POST">
+            <input name="username" placeholder="Username" required>
+            <input name="password" type="password" placeholder="Password" required>
+            <button class="submit-btn">Signup</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
